@@ -1,0 +1,28 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+
+spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ai_resume}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:admin@123}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  ai:
+    openai:
+      base-url: ${HF_BASE_URL:https://router.huggingface.co}
+      api-key: ${HF_TOKEN:}
+      chat:
+        completions-path: ${HF_COMPLETIONS_PATH:/v1/chat/completions}
+        options:
+          model: ${HF_MODEL:Qwen/Qwen3-235B-A22B-Instruct-2507}
+          temperature: 0.2
